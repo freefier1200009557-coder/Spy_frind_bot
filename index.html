@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FF Control</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#0d1117;color:#e6edf3;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
+.container{width:100%;max-width:420px}
+h1{text-align:center;color:#00ff88;margin-bottom:5px;font-size:26px}
+.subtitle{text-align:center;color:#8b949e;margin-bottom:20px;font-size:14px}
+.card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:20px;margin-bottom:15px}
+label{display:block;margin-bottom:6px;color:#8b949e;font-size:13px}
+input{width:100%;padding:12px;margin-bottom:15px;background:#0d1117;border:1px solid #30363d;border-radius:8px;color:#e6edf3;font-size:14px;outline:none}
+input:focus{border-color:#00ff88}
+button{width:100%;padding:12px;background:#00ff88;color:#0d1117;border:none;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;transition:.2s}
+button:hover{background:#00cc6a}
+.status{margin-top:12px;text-align:center;font-size:13px}
+.status.error{color:#ff4d4d}.status.loading{color:#f0b90b}.status.warning{color:#ffa500}
+h2{color:#00ff88;margin-bottom:15px;font-size:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid button{background:#21262d;color:#e6edf3;border:1px solid #30363d}
+.grid button:hover{background:#30363d}
+.custom-cmd{display:flex;gap:8px;margin-top:15px}
+.custom-cmd input{margin-bottom:0;flex:1}
+.custom-cmd button{width:auto;padding:12px 18px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎮 FF Control</h1>
+<p class="subtitle">أدخل بيانات حسابك للبدء</p>
+<div class="card">
+<label>UID الحساب</label>
+<input type="text" id="uid" placeholder="مثال: 123456789">
+<label>كلمة المرور</label>
+<input type="password" id="password" placeholder="كلمة المرور">
+<button onclick="login()">دخول</button>
+<p id="status" class="status"></p>
+</div>
+<div class="card" id="commandsCard" style="display:none">
+<h2>الأوامر</h2>
+<div class="grid">
+<button onclick="sendCmd('/5')">فريق 5</button>
+<button onclick="sendCmd('/6')">فريق 6</button>
+<button onclick="sendCmd('/3')">فريق 3</button>
+<button onclick="sendCmd('/music')">موسيقى</button>
+<button onclick="sendCmd('/em')">رقصة</button>
+<button onclick="sendCmd('/stop')">إيقاف</button>
+</div>
+<div class="custom-cmd">
+<input type="text" id="customCmd" placeholder="أمر مخصص...">
+<button onclick="sendCustom()">إرسال</button>
+</div>
+</div>
+</div>
+<script>
+function login(){
+const uid=document.getElementById('uid').value.trim();
+const password=document.getElementById('password').value.trim();
+const status=document.getElementById('status');
+if(!uid||!password){status.textContent='❌ أدخل UID وكلمة المرور';status.className='status error';return}
+status.textContent='⏳ جاري الاتصال...';status.className='status loading';
+setTimeout(()=>{status.textContent='⚠️ السيرفر قيد التجهيز';status.className='status warning'},1500);
+}
+function sendCmd(cmd){
+const s=document.getElementById('status');
+s.textContent='📤 '+cmd+' (السيرفر قيد التجهيز)';s.className='status warning';
+}
+function sendCustom(){
+const c=document.getElementById('customCmd').value.trim();
+if(!c)return;sendCmd(c);document.getElementById('customCmd').value='';
+}
+</script>
+</body>
+</html>
