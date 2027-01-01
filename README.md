@@ -60,3 +60,5 @@ python main.py
 ## الحفظ
 `fleet.json` (البوتات والإعدادات والإحصائيات) و`bot_config.json` و`bot_messages.json`. على Railway أضف Volume على `/data` وحط `FLEET_PATH` و`CONFIG_PATH` و`MESSAGES_PATH` داخله، وإلا تنمسح مع كل نشر.
 **تنبيه:** `fleet.json` يحتوي كلمات سر الحسابات، لا ترفعه لـ GitHub.
+flask
+flask-cors
