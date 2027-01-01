@@ -56,21 +56,64 @@ h2{color:#00ff88;margin-bottom:15px;font-size:18px}
 </div>
 </div>
 <script>
-function login(){
+const API_URL = 'https://spyfrindbot-production.up.railway.app';
+
+async function login(){
 const uid=document.getElementById('uid').value.trim();
 const password=document.getElementById('password').value.trim();
 const status=document.getElementById('status');
 if(!uid||!password){status.textContent='❌ أدخل UID وكلمة المرور';status.className='status error';return}
-status.textContent='⏳ جاري الاتصال...';status.className='status loading';
-setTimeout(()=>{status.textContent='⚠️ السيرفر قيد التجهيز';status.className='status warning'},1500);
+status.textContent='⏳ جاري الاتصال بالسيرفر...';status.className='status loading';
+try{
+const res = await fetch(API_URL + '/login', {
+method: 'POST',
+headers: {'Content-Type': 'application/json'},
+body: JSON.stringify({uid, password})
+});
+const data = await res.json();
+if(data.success){
+status.textContent='✅ تم تسجيل الدخول بنجاح';
+status.className='status success';
+document.getElementById('commandsCard').style.display='block';
+}else{
+status.textContent='❌ ' + (data.error || 'فشل تسجيل الدخول');
+status.className='status error';
 }
-function sendCmd(cmd){
-const s=document.getElementById('status');
-s.textContent='📤 '+cmd+' (السيرفر قيد التجهيز)';s.className='status warning';
+}catch(e){
+status.textContent='⚠️ خطأ في الاتصال بالسيرفر';
+status.className='status warning';
 }
+}
+
+async function sendCmd(cmd){
+const status=document.getElementById('status');
+status.textContent='📤 إرسال الأمر: '+cmd;
+status.className='status loading';
+try{
+const res = await fetch(API_URL + '/command', {
+method: 'POST',
+headers: {'Content-Type': 'application/json'},
+body: JSON.stringify({cmd})
+});
+const data = await res.json();
+if(data.success){
+status.textContent='✅ تم تنفيذ الأمر: '+cmd;
+status.className='status success';
+}else{
+status.textContent='❌ ' + (data.error || 'فشل تنفيذ الأمر');
+status.className='status error';
+}
+}catch(e){
+status.textContent='⚠️ خطأ في الاتصال بالسيرفر';
+status.className='status warning';
+}
+}
+
 function sendCustom(){
 const c=document.getElementById('customCmd').value.trim();
-if(!c)return;sendCmd(c);document.getElementById('customCmd').value='';
+if(!c)return;
+sendCmd(c);
+document.getElementById('customCmd').value='';
 }
 </script>
 </body>
